@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SafeHer – Smart Digital Platform for Women Safety & Emergency Response</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header id="header" class="header">
+        <nav class="nav container">
+            <a href="#home" class="nav__logo" aria-label="SafeHer homepage">SafeHer</a>
+            <div class="nav__menu" id="nav-menu" role="navigation" aria-label="Primary Navigation">
+                <ul class="nav__list">
+                    <li><a href="#home" class="nav__link active" tabindex="0">Home</a></li>
+                    <li><a href="#sos" class="nav__link" tabindex="0">SOS</a></li>
+                    <li><a href="#safe-route" class="nav__link" tabindex="0">Safe Route</a></li>
+                    <li><a href="#resources" class="nav__link" tabindex="0">Resources</a></li>
+                    <li><a href="#profile" class="nav__link" tabindex="0">Profile</a></li>
+                    <li><a href="#contact" class="nav__link" tabindex="0">Contact</a></li>
+                </ul>
+                <button aria-label="Close menu" class="nav__close" id="nav-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <button aria-label="Toggle menu" class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <button aria-label="Toggle dark mode" id="dark-toggle" class="dark-toggle" title="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Home / Hero Section -->
+    <main>
+        <section id="home" class="hero section" aria-label="Home section with hero and mission statement">
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <h1 class="hero__title" tabindex="0">
+                        SafeHer: Empowering Women’s Safety with Smart Technology
+                    </h1>
+                    <p class="hero__subtitle" tabindex="0">
+                        <em>“Technology should not just connect people — it should protect them.”</em>
+                    </p>
+                    <button id="emergency-btn" class="btn btn--sos pulse" aria-label="Emergency SOS button"
+                        tabindex="0">
+                        <i class="fas fa-bell"></i> Emergency SOS
+                    </button>
+                </div>
+                <div class="hero__stats" aria-label="Women safety statistics" tabindex="0">
+                    <h2 class="section-title">Women Safety Statistics</h2>
+                    <ul class="stats-list">
+                        <li><i class="fas fa-shield-alt"></i> 1 in 3 women face violence worldwide</li>
+                        <li><i class="fas fa-phone-alt"></i> Average emergency response time: 7 minutes</li>
+                        <li><i class="fas fa-globe"></i> 60+ countries adopting digital safety tools</li>
+                    </ul>
+                </div>
+                <div class="hero__tools" aria-label="Quick access safety tool cards">
+                    <h2 class="section-title">Quick Safety Tools</h2>
+                    <div class="card-grid">
+                        <div class="card" tabindex="0" role="button" aria-pressed="false">
+                            <i class="fas fa-map-marker-alt card-icon"></i>
+                            <h3>Location Sharing</h3>
+                            <p>Share your real-time location with trusted contacts.</p>
+                        </div>
+                        <div class="card" tabindex="0" role="button" aria-pressed="false">
+                            <i class="fas fa-phone-square-alt card-icon"></i>
+                            <h3>Instant SOS Alerts</h3>
+                            <p>Send immediate alerts with one tap.</p>
+                        </div>
+                        <div class="card" tabindex="0" role="button" aria-pressed="false">
+                            <i class="fas fa-user-shield card-icon"></i>
+                            <h3>Trusted Contacts</h3>
+                            <p>Manage emergency contacts and preferences.</p>
+                        </div>
+                        <div class="card" tabindex="0" role="button" aria-pressed="false">
+                            <i class="fas fa-route card-icon"></i>
+                            <h3>Safe Route Planner</h3>
+                            <p>Navigate through safest paths and zones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency SOS System -->
+        <section id="sos" class="sos section" aria-label="Emergency SOS System">
+            <div class="container">
+                <h2 class="section-title">Emergency SOS System</h2>
+                <button id="sos-btn" class="btn btn--sos-large" aria-haspopup="dialog" aria-controls="sos-modal"
+                    aria-expanded="false" tabindex="0">
+                    <i class="fas fa-bell"></i> Trigger SOS Alert
+                </button>
+
+                <!-- Modal -->
+                <div id="sos-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="sos-modal-title"
+                    tabindex="-1" hidden>
+                    <div class="modal__content">
+                        <button aria-label="Close SOS modal" class="modal__close" id="sos-close" tabindex="0">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <h3 id="sos-modal-title">Emergency Alert Sent</h3>
+                        <p class="modal__message">Your emergency contacts have been notified.</p>
+                        <div class="emergency-contacts" aria-label="Emergency contact numbers" tabindex="0">
+                            <ul>
+                                <li><strong>Police:</strong> 100</li>
+                                <li><strong>Ambulance:</strong> 102</li>
+                                <li><strong>Women Helpline:</strong> 1091</li>
+                            </ul>
+                        </div>
+                        <div class="map-container" aria-label="Map showing nearest police station" tabindex="0">
+                            <img src="https://maps.gstatic.com/tactile/pane/default_geocode-2x.png"
+                                alt="Static Google Map showing nearest police station" />
+                        </div>
+                        <div class="alert-confirmation" aria-live="polite" aria-atomic="true" tabindex="0">
+                            <p>Alert confirmed. Help is on the way!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safe Route Navigation -->
+        <section id="safe-route" class="safe-route section" aria-label="Safe Route Navigation">
+            <div class="container">
+                <h2 class="section-title">Safe Route Navigation</h2>
+                <div class="route-map" aria-label="Map displaying safe route and high risk zones" tabindex="0">
+                    <img src="https://i.imgur.com/7Qrk1EZ.png"
+                        alt="Sample map with highlighted safe routes and red high-risk markers" />
+                </div>
+                <div class="route-info">
+                    <h3 tabindex="0">Travel Safety Tips</h3>
+                    <ul>
+                        <li tabindex="0">Share your location with trusted contacts.</li>
+                        <li tabindex="0">Avoid traveling alone at night.</li>
+                        <li tabindex="0">Stay in well-lit and populated areas.</li>
+                        <li tabindex="0">Keep your phone charged and accessible.</li>
+                    </ul>
+                    <label class="toggle-switch" for="location-share-toggle" tabindex="0">
+                        <input type="checkbox" id="location-share-toggle" />
+                        <span class="slider"></span>
+                        <span class="toggle-label">Location Sharing Simulation</span>
+                    </label>
+                    <div class="safe-route-cards card-grid">
+                        <div class="card" tabindex="0" role="button" aria-pressed="false">
+                            <i class="fas fa-map-signs card-icon"></i>
+                            <h3>Route Planner</h3>
+                            <p>Plan your safest routes easily.</p>
+                        </div>
+                        <div class="card" tabindex="0" role="button" aria-pressed="false">
+                            <i class="fas fa-exclamation-triangle card-icon"></i>
+                            <h3>High-Risk Alerts</h3>
+                            <p>Receive alerts for dangerous zones.</p>
+                        </div>
+                        <div class="card" tabindex="0" role="button" aria-pressed="false">
+                            <i class="fas fa-user-check card-icon"></i>
+                            <h3>Trusted Contact Tracking</h3>
+                            <p>Monitor your contacts during travel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Resources & Helplines -->
+        <section id="resources" class="resources section" aria-label="Safety Resources and Helplines">
+            <div class="container">
+                <h2 class="section-title">Safety Resources & Helplines</h2>
+                <div class="card-grid">
+                    <div class="card" tabindex="0" role="button" aria-pressed="false">
+                        <i class="fas fa-phone-volume card-icon"></i>
+                        <h3>National Women Helpline</h3>
+                        <p>Call 1091 for immediate assistance.</p>
+                        <a href="https://wcd.nic.in/" target="_blank" rel="noopener" class="btn btn-link"
+                            tabindex="0">Official Government Portal</a>
+                    </div>
+                    <div class="card" tabindex="0" role="button" aria-pressed="false">
+                        <i class="fas fa-shield-virus card-icon"></i>
+                        <h3>Cybercrime Reporting</h3>
+                        <p>Report online harassment and cybercrime.</p>
+                        <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener" class="btn btn-link"
+                            tabindex="0">Visit Portal</a>
+                    </div>
+                    <div class="card" tabindex="0" role="button" aria-pressed="false">
+                        <i class="fas fa-gavel card-icon"></i>
+                        <h3>Legal Rights Awareness</h3>
+                        <p>Know your rights under the law.</p>
+                        <a href="https://www.womenslaw.org/" target="_blank" rel="noopener" class="btn btn-link"
+                            tabindex="0">Learn More</a>
+                    </div>
+                    <div class="card" tabindex="0" role="button" aria-pressed="false">
+                        <i class="fas fa-fist-raised card-icon"></i>
+                        <h3>Self-Defense Resources</h3>
+                        <p>Empower yourself with self-defense techniques.</p>
+                        <a href="https://www.selfdefense.com/" target="_blank" rel="noopener" class="btn btn-link"
+                            tabindex="0">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Profile & Emergency Contacts -->
+        <section id="profile" class="profile section" aria-label="User Profile and Emergency Contacts">
+            <div class="container">
+                <h2 class="section-title">User Profile & Emergency Contacts</h2>
+                <div class="profile-grid">
+                    <div class="card profile-card" tabindex="0" aria-label="User profile details">
+                        <h3>User Details</h3>
+                        <p><strong>Name:</strong> Priya Sharma</p>
+                        <p><strong>Location:</strong> New Delhi, India</p>
+                        <p><strong>Email:</strong> priya.sharma@email.com</p>
+                        <button class="btn btn-secondary" tabindex="0">Edit Profile</button>
+                    </div>
+                    <div class="card contacts-card" tabindex="0" aria-label="Emergency contacts">
+                        <h3>Emergency Contacts</h3>
+                        <ul>
+                            <li><strong>Mother:</strong> +91 98765 43210</li>
+                            <li><strong>Friend:</strong> +91 91234 56789</li>
+                        </ul>
+                        <button class="btn btn-secondary" tabindex="0">Manage Contacts</button>
+                    </div>
+                    <div class="card preferences-card" tabindex="0" aria-label="Safety preferences">
+                        <h3>Safety Preferences</h3>
+                        <label class="toggle-switch" for="pref-sound-alert" tabindex="0">
+                            <input type="checkbox" id="pref-sound-alert" checked />
+                            <span class="slider"></span>
+                            <span class="toggle-label">Sound Alert</span>
+                        </label>
+                        <label class="toggle-switch" for="pref-location-share" tabindex="0">
+                            <input type="checkbox" id="pref-location-share" />
+                            <span class="slider"></span>
+                            <span class="toggle-label">Share Location Automatically</span>
+                        </label>
+                    </div>
+                    <div class="card alert-history-card" tabindex="0" aria-label="Alert history">
+                        <h3>Alert History</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2026-02-10</td>
+                                    <td>SOS Alert</td>
+                                    <td>Resolved</td>
+                                </tr>
+                                <tr>
+                                    <td>2026-01-25</td>
+                                    <td>Location Share</td>
+                                    <td>Active</td>
+                                </tr>
+                                <tr>
+                                    <td>2026-01-10</td>
+                                    <td>SOS Alert</td>
+                                    <td>Resolved</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="footer section" aria-label="Contact and footer information">
+        <div class="container footer__container">
+            <div class="footer__info">
+                <h2 class="footer__title">Contact SafeHer</h2>
+                <p>Email: support@safeher.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Address: 1234 Safety Blvd, Secure City, USA</p>
+                <div class="footer__socials" aria-label="Social media links">
+                    <a href="#" aria-label="Facebook" class="footer__social-link" tabindex="0"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter" class="footer__social-link" tabindex="0"><i
+                            class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram" class="footer__social-link" tabindex="0"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn" class="footer__social-link" tabindex="0"><i
+                            class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer__vision" tabindex="0">
+                <p><em>“Technology should not just connect people — it should protect them.”</em></p>
+                <p>© 2026 SafeHer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
